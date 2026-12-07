@@ -1,13 +1,13 @@
 # Architecture
 
 ```mermaid
-flowchart LR
-  A[Crew send photo or PDF - WhatsApp / email] --> B[Intake automation - n8n, next step]
-  B --> C[AI reads document type and expiry date - next step]
-  C --> D[Sam's approval queue - confirm or reject]
-  D --> E[Clearance checker - status for each event date]
-  E --> F[Leanne books only cleared crew]
-  E --> G[Chase message for missing or expiring docs]
+flowchart TD
+  A["Crew send a photo or PDF via WhatsApp or email"] --> B["n8n intake (next step)"]
+  B --> C["AI reads type and expiry (next step)"]
+  C --> D["Sam's approval queue: confirm or reject"]
+  D --> E["Check clearance for the event date"]
+  E --> F["Leanne books cleared crew"]
+  E --> G["Chase missing or expiring docs"]
   G --> A
 ```
 

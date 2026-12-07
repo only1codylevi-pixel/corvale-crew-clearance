@@ -381,6 +381,7 @@ tbody tr:nth-child(3n + 3) .person-avatar { background: #eeeaf7; color: #5d477b;
 .import-preview .import-error, .feature-dialog > .import-error { background: var(--red-soft); color: var(--red); }
 .feature-dialog > .import-error { border-radius: 10px; padding: 10px; }
 .about-workflows { margin-top: 24px; }
+.assessment-note { margin: -12px 0 24px; color: var(--muted); line-height: 1.55; }
 .workflow-diagram { margin: 20px 0 0; }
 .workflow-steps, .workflow-outcomes { display: grid; list-style: none; gap: 20px; padding: 0; }
 .workflow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }

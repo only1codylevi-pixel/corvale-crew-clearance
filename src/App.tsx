@@ -22,6 +22,17 @@ const todayIso = () => {
   return new Date(now.getTime() - offset).toISOString().slice(0, 10)
 }
 
+const manchesterHour = new Intl.DateTimeFormat('en-GB', {
+  hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/London',
+})
+
+const officeGreeting = () => {
+  const hour = Number(manchesterHour.format(new Date()))
+  if (hour < 12) return 'Good morning'
+  if (hour < 18) return 'Good afternoon'
+  return 'Good evening'
+}
+
 const readStoredCrew = (): CrewMember[] => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
@@ -174,6 +185,7 @@ function App() {
             crew={crew}
             eventDate={activeDate}
             directory={view === 'crew'}
+            actor={actor}
             changeApproval={changeApproval}
             openCompliance={() => setView('compliance')}
             role={role}
@@ -221,6 +233,7 @@ function App() {
 }
 
 interface BookingProps {
+  actor: Reviewer
   crew: CrewMember[]
   eventDate: string
   directory: boolean
@@ -235,7 +248,12 @@ interface BookingProps {
   importNotice: string
 }
 
-function BookingView({ crew, eventDate, directory, changeApproval, openCompliance, role, setRole, query, setQuery, openCrew, onImport, importNotice }: BookingProps) {
+function BookingView({ crew, eventDate, directory, actor, changeApproval, openCompliance, role, setRole, query, setQuery, openCrew, onImport, importNotice }: BookingProps) {
+  const [greeting, setGreeting] = useState(officeGreeting)
+  useEffect(() => {
+    const timer = window.setInterval(() => setGreeting(officeGreeting()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
   const rows = useMemo(
     () =>
       crew
@@ -251,7 +269,7 @@ function BookingView({ crew, eventDate, directory, changeApproval, openComplianc
   return (
     <div className="page booking-page">
       <div className="page-heading greeting">
-        <h1>{directory ? 'Crew directory' : <>Good morning, <span>Leanne</span></>}</h1>
+        <h1>{directory ? 'Crew directory' : <>{greeting}, <span>{actor}</span></>}</h1>
         <span className="demo-badge">Demo data</span>
         {directory && <button className="button button-primary import-trigger" onClick={onImport}>Import spreadsheet</button>}
       </div>
@@ -498,6 +516,7 @@ function About() {
   return (
     <div className="page about-page">
       <div className="page-heading"><p className="eyebrow">About this demo</p><h1>Clear decisions, based on the event date</h1><p>Corvale Crew Clearance brings document status and role requirements into one booking check.</p></div>
+      <p className="assessment-note">Corvale Event Crew and its 20 crew records are fictional demo data created for this assessment, and the role-ticket mapping is an assumed rule set.</p>
       <section className="about-hero panel"><div><span className="about-icon">✓</span><div><h2>How clearance works</h2><p>A document counts only when it is approved and valid on the event date. Expiring on the event day is valid. Missing, rejected, expired, or undated evidence never passes by guesswork.</p></div></div></section>
       <div className="about-grid">
         <section className="panel about-card"><p className="eyebrow">Core rules</p><h2>Everyone needs</h2><ul><li><strong>Right to work check</strong><span>British or Irish passports have no expiry for this purpose. Time-limited visas must be valid on the event date.</span></li><li><strong>Public liability insurance</strong><span>Approved, with an expiry on or after the event date.</span></li></ul><h3>Status order</h3><p>Not cleared takes priority, followed by Needs approval. Otherwise, anything expiring within 30 days after the event is Expiring soon; all other complete records are Cleared.</p></section>
