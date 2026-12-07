@@ -2,7 +2,7 @@
 
 A Vite, React and TypeScript demo for the fictional Corvale Event Crew’s Manchester office. Bookers can choose an event date and see who is cleared and why. Compliance can import CSV records, review evidence, see a document history and copy follow-up drafts. Demo data and changes are stored in the browser.
 
-[Project memo](MEMO.md) · [Architecture and workflow](docs/ARCHITECTURE.md)
+[Live Netlify demo](https://corvale-crew-clearance.netlify.app) · [Project memo](MEMO.md) · [Architecture and workflow](docs/ARCHITECTURE.md)
 
 ## Run locally
 
